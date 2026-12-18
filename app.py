@@ -1,5 +1,6 @@
 import streamlit as st
 import os
+from utils.ai_evaluator import get_groq_api_key
 
 # Setup page config (Must be the first Streamlit command)
 st.set_page_config(
@@ -343,21 +344,21 @@ home_page = st.Page("pages/home.py", title="Home", icon="🏠", default=True)
 writing_page = st.Page("pages/writing.py", title="Writing Evaluation", icon="✍️")
 speaking_page = st.Page("pages/speaking.py", title="Speaking Evaluation", icon="🎙️")
 history_page = st.Page("pages/history.py", title="History", icon="🕒")
+settings_page = st.Page("pages/settings.py", title="Settings", icon="⚙️")
 
 # Navigation
 pg = st.navigation(
     {
         "Main": [home_page],
         "Evaluations": [writing_page, speaking_page],
-        "Dashboard": [history_page],
+        "Dashboard": [history_page, settings_page],
     }
 )
 
 
 
 # ===== Sidebar AI / API Details =====
-openrouter_ok = bool(os.environ.get("OPENROUTER_API_KEY"))
-groq_ok = bool(os.environ.get("GROQ_API_KEY"))
+groq_ok = bool(get_groq_api_key())
 
 st.sidebar.markdown("""
 <div class="sidebar-model-title">AI MODEL YANG DIGUNAKAN</div>
@@ -368,7 +369,7 @@ st.sidebar.markdown("""
     </div>
     <div class="model-item">
         <div class="model-name">🧠 &nbsp;LLM Evaluasi</div>
-        <div class="model-desc">Gemini 2.5 Pro via <span class="model-link">OpenRouter</span></div>
+        <div class="model-desc">GPT-OSS 20B via <span class="model-link">Groq</span></div>
     </div>
     <div class="model-divider"></div>
     <div class="model-item">
@@ -382,10 +383,6 @@ st.sidebar.markdown("""
 api_status_html = f"""
 <div class="sidebar-api-card">
     <div class="api-row">
-        <span>OpenRouter API</span>
-        <span class="api-status {'ok' if openrouter_ok else 'off'}">{'✓' if openrouter_ok else '!'}</span>
-    </div>
-    <div class="api-row">
         <span>Groq API</span>
         <span class="api-status {'ok' if groq_ok else 'off'}">{'✓' if groq_ok else '!'}</span>
     </div>
@@ -393,7 +390,7 @@ api_status_html = f"""
 """
 st.sidebar.markdown(api_status_html, unsafe_allow_html=True)
 
-if openrouter_ok and groq_ok:
+if groq_ok:
     st.sidebar.markdown("""
     <div class="sidebar-ready">
         <div class="ready-icon">ⓘ</div>
@@ -408,7 +405,7 @@ else:
         <div class="ready-icon">!</div>
         <div>
             <div class="ready-title">API belum lengkap</div>
-            <div class="ready-desc">Periksa OPENROUTER_API_KEY dan GROQ_API_KEY.</div>
+            <div class="ready-desc">Periksa GROQ_API_KEY pada halaman Settings atau Streamlit Secrets.</div>
         </div>
     </div>
     """, unsafe_allow_html=True)
