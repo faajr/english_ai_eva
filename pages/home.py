@@ -5,25 +5,25 @@ from utils.ai_evaluator import get_groq_api_key
 st.markdown("""<div class="hero">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;">
                 <div style="flex:1; min-width:260px;">
-                    <div style="display:inline-block; padding:6px 12px; border-radius:999px; background:rgba(96,165,250,0.18); border:1px solid rgba(96,165,250,0.35); color:#bfdbfe; font-size:0.85rem; font-weight:700; margin-bottom:16px;">
+                    <div style="display:inline-block; padding:6px 12px; border-radius:999px; background:#d9ef83; border:1px solid #c6df69; color:#343b20; font-size:0.78rem; font-weight:800; letter-spacing:.06em; margin-bottom:16px;">
                         ⚡ NEXT-GEN AI EVALUATION
                     </div>
-                    <h1 style="font-size:3rem; line-height:1.05; margin:0 0 12px 0;">AI English Writing &amp; Speaking Evaluator</h1>
-                    <p style="font-size:1.05rem; color:#cbd5e1; margin:0 0 22px 0; max-width:720px;">
+                    <h1 style="font-size:clamp(2.1rem, 4.5vw, 3.35rem); line-height:1.02; margin:0 0 12px 0;">AI English Writing &amp; Speaking Evaluator</h1>
+                    <p style="font-size:1.05rem; color:#57536b; margin:0 0 22px 0; max-width:720px;">
                         Evaluate grammar, vocabulary, fluency, and speaking performance with a futuristic AI dashboard designed for modern learners.
                     </p>
                     <div style="display:flex; gap:12px; flex-wrap:wrap;">
-                        <div style="padding:10px 14px; border-radius:14px; background:rgba(15,23,42,0.55); border:1px solid rgba(255,255,255,0.08); color:#e2e8f0; font-weight:600;">🧠 Groq AI</div>
-                        <div style="padding:10px 14px; border-radius:14px; background:rgba(15,23,42,0.55); border:1px solid rgba(255,255,255,0.08); color:#e2e8f0; font-weight:600;">🎤 Whisper STT</div>
-                        <div style="padding:10px 14px; border-radius:14px; background:rgba(15,23,42,0.55); border:1px solid rgba(255,255,255,0.08); color:#e2e8f0; font-weight:600;">📊 Smart Analytics</div>
+                        <div style="padding:10px 14px; border-radius:14px; background:#fffaf1; border:1.5px solid #d6ccfa; color:#24233a; font-weight:600;">🧠 Groq AI</div>
+                        <div style="padding:10px 14px; border-radius:14px; background:#fffaf1; border:1.5px solid #d6ccfa; color:#24233a; font-weight:600;">🎤 Whisper STT</div>
+                        <div style="padding:10px 14px; border-radius:14px; background:#fffaf1; border:1.5px solid #d6ccfa; color:#24233a; font-weight:600;">📊 Smart Analytics</div>
                     </div>
                 </div>
                 <div style="width:260px; min-width:220px;">
-                    <div style="background:rgba(15,23,42,0.55); border:1px solid rgba(255,255,255,0.10); border-radius:24px; padding:24px; text-align:center; box-shadow:0 0 30px rgba(96,165,250,0.18);">
+                    <div style="background:#fffaf1; border:1.5px solid #e8dece; border-radius:20px; padding:24px; text-align:center; box-shadow:0 7px 0 rgba(36,35,58,.08); position:relative; z-index:1;">
                         <div style="font-size:3rem; margin-bottom:10px;">🚀</div>
-                        <div style="font-size:1.1rem; font-weight:700; color:#f8fafc;">Ready to Evaluate</div>
-                        <div style="color:#94a3b8; margin-top:6px;">Writing • Speaking • History</div>
-                        <div style="margin-top:18px; padding:10px 12px; border-radius:14px; background:linear-gradient(135deg, rgba(37,99,235,0.25), rgba(139,92,246,0.25)); border:1px solid rgba(255,255,255,0.10); color:#dbeafe; font-weight:700;">⚡ AI Powered</div>
+                        <div style="font-size:1.1rem; font-weight:700; color:#24233a;">Ready to Evaluate</div>
+                        <div style="color:#716d7b; margin-top:6px;">Writing • Speaking • History</div>
+                        <div style="margin-top:18px; padding:10px 12px; border-radius:14px; background:#d9f0e5; border:1px solid #b8dfca; color:#28553d; font-weight:700;">⚡ AI Powered</div>
                     </div>
                 </div>
             </div>
