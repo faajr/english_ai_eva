@@ -1,105 +1,82 @@
-import streamlit as st
 import os
+import streamlit as st
 
 st.title("⚙️ Settings")
-st.markdown("Konfigurasi API Key untuk menjalankan fitur AI Evaluator.")
-
+st.markdown("Konfigurasi satu API Key Groq untuk seluruh fitur AI Evaluator.")
 st.markdown("---")
 
-# ── Load saved keys from env / session state ──────────────────────────────────
-def get_key(name):
-    return st.session_state.get(name) or os.environ.get(name, "")
 
-# ── OpenRouter ─────────────────────────────────────────────────────────────────
-st.markdown("### 🔑 OpenRouter API Key")
+def current_groq_key():
+    key = st.session_state.get("GROQ_API_KEY") or os.environ.get("GROQ_API_KEY", "")
+    if not key:
+        try:
+            key = st.secrets.get("GROQ_API_KEY", "")
+        except Exception:
+            key = ""
+    return str(key or "")
+
+
+st.markdown("### 🔑 Groq API Key")
 st.markdown(
-    "Digunakan untuk evaluasi **Writing** dan **Speaking** (LLM: Gemini 2.5 Pro).\n\n"
-    "Daftar gratis di 👉 [openrouter.ai](https://openrouter.ai)"
+    "Key ini digunakan untuk **Writing Evaluation**, **Speaking Evaluation**, dan "
+    "**Speech-to-Text (Whisper)**.\n\n"
+    "Buat API Key melalui [Groq Console](https://console.groq.com/keys)."
 )
 
-openrouter_key = st.text_input(
-    "OpenRouter API Key",
-    type="password",
-    value=get_key("OPENROUTER_API_KEY"),
-    placeholder="sk-or-v1-...",
-)
-
-st.markdown("---")
-
-# ── Groq ──────────────────────────────────────────────────────────────────────
-st.markdown("### 🎙️ Groq API Key")
-st.markdown(
-    "Digunakan untuk **Speech-to-Text** (Whisper large-v3) di halaman Speaking.\n\n"
-    "Daftar gratis di 👉 [console.groq.com](https://console.groq.com)"
-)
-
-groq_key = st.text_input(
+saved_key = current_groq_key()
+new_key = st.text_input(
     "Groq API Key",
+    value=saved_key,
     type="password",
-    value=get_key("GROQ_API_KEY"),
     placeholder="gsk_...",
+    help="API key disimpan pada sesi aplikasi ini. Untuk deployment permanen, gunakan Streamlit Secrets.",
 )
-
-st.markdown("---")
-
-# ── Save Button ────────────────────────────────────────────────────────────────
-if st.button("💾 Simpan API Key", use_container_width=True):
-    saved = []
-    errors = []
-
-    if openrouter_key.strip():
-        st.session_state["OPENROUTER_API_KEY"] = openrouter_key.strip()
-        saved.append("✅ OpenRouter API Key")
-    else:
-        errors.append("⚠️ OpenRouter API Key kosong")
-
-    if groq_key.strip():
-        st.session_state["GROQ_API_KEY"] = groq_key.strip()
-        saved.append("✅ Groq API Key")
-    else:
-        errors.append("⚠️ Groq API Key kosong (Speaking tidak akan berfungsi)")
-
-    if saved:
-        st.success("\n".join(saved) + "\n\nAPI Key berhasil disimpan! Kamu sekarang bisa menggunakan fitur evaluasi.")
-    for e in errors:
-        st.warning(e)
-
-st.markdown("---")
-
-# ── Status indicator ──────────────────────────────────────────────────────────
-st.markdown("### 📊 Status API Key")
 
 col1, col2 = st.columns(2)
 with col1:
-    if get_key("OPENROUTER_API_KEY"):
-        st.success("🔑 OpenRouter: **Terkonfigurasi** ✅")
-    else:
-        st.error("🔑 OpenRouter: **Belum diisi** ❌")
-
+    if st.button("💾 Simpan Groq API Key", type="primary", use_container_width=True):
+        if new_key.strip():
+            key = new_key.strip()
+            st.session_state["GROQ_API_KEY"] = key
+            os.environ["GROQ_API_KEY"] = key
+            st.success("Groq API Key tersimpan untuk sesi aplikasi ini.")
+        else:
+            st.warning("Masukkan API Key terlebih dahulu.")
 with col2:
-    if get_key("GROQ_API_KEY"):
-        st.success("🎙️ Groq (STT): **Terkonfigurasi** ✅")
-    else:
-        st.warning("🎙️ Groq (STT): **Belum diisi** ⚠️")
+    if st.button("🗑️ Hapus dari sesi", use_container_width=True):
+        st.session_state.pop("GROQ_API_KEY", None)
+        os.environ.pop("GROQ_API_KEY", None)
+        st.info("Key dihapus dari sesi. Jika masih ada di Streamlit Secrets atau .env, sumber tersebut tetap aktif.")
 
 st.markdown("---")
+st.markdown("### 📊 Status konfigurasi")
+if current_groq_key():
+    st.success("Groq API Key terdeteksi. Semua fitur menggunakan Groq.")
+else:
+    st.warning("Groq API Key belum dikonfigurasi.")
 
-# ── Info box ──────────────────────────────────────────────────────────────────
-with st.expander("ℹ️ Cara mendapatkan API Key (klik untuk buka)"):
-    st.markdown("""
-    **OpenRouter API Key** (untuk evaluasi AI):
-    1. Buka [openrouter.ai](https://openrouter.ai)
-    2. Daftar / Login
-    3. Klik menu **Keys** → **Create Key**
-    4. Copy key dan paste di atas
+with st.expander("ℹ️ Cara mendapatkan dan memasang API Key"):
+    st.markdown(
+        """
+1. Buka [Groq Console – API Keys](https://console.groq.com/keys).
+2. Login atau buat akun Groq.
+3. Pilih **Create API Key**, beri nama, lalu salin key yang muncul.
+4. Tempel key pada kolom di atas dan klik **Simpan Groq API Key**.
 
-    ---
+**Untuk Streamlit Community Cloud:** buka aplikasi di dashboard Streamlit → Settings → Secrets, lalu tambahkan:
 
-    **Groq API Key** (untuk Speech-to-Text gratis):
-    1. Buka [console.groq.com](https://console.groq.com)
-    2. Daftar / Login dengan Google
-    3. Klik **API Keys** → **Create API Key**
-    4. Copy key dan paste di atas
+```toml
+GROQ_API_KEY = "gsk_xxxxxxxxxxxxxxxxx"
+```
 
-    > 💡 **Tip:** Kedua layanan ini memiliki free tier yang cukup untuk penggunaan pribadi.
-    """)
+**Untuk penggunaan lokal:** buat file `.env` di folder proyek:
+
+```env
+GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxx
+```
+
+Jangan unggah `.env` atau `secrets.toml` yang berisi key ke GitHub.
+        """
+    )
+
+st.caption("Model evaluasi default: openai/gpt-oss-20b · Model transkripsi: whisper-large-v3")

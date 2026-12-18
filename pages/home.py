@@ -1,5 +1,5 @@
 import streamlit as st
-import os
+from utils.ai_evaluator import get_groq_api_key
 
 # --- Hero ---
 st.markdown("""<div class="hero">
@@ -13,7 +13,7 @@ st.markdown("""<div class="hero">
                         Evaluate grammar, vocabulary, fluency, and speaking performance with a futuristic AI dashboard designed for modern learners.
                     </p>
                     <div style="display:flex; gap:12px; flex-wrap:wrap;">
-                        <div style="padding:10px 14px; border-radius:14px; background:rgba(15,23,42,0.55); border:1px solid rgba(255,255,255,0.08); color:#e2e8f0; font-weight:600;">🧠 Gemini AI</div>
+                        <div style="padding:10px 14px; border-radius:14px; background:rgba(15,23,42,0.55); border:1px solid rgba(255,255,255,0.08); color:#e2e8f0; font-weight:600;">🧠 Groq AI</div>
                         <div style="padding:10px 14px; border-radius:14px; background:rgba(15,23,42,0.55); border:1px solid rgba(255,255,255,0.08); color:#e2e8f0; font-weight:600;">🎤 Whisper STT</div>
                         <div style="padding:10px 14px; border-radius:14px; background:rgba(15,23,42,0.55); border:1px solid rgba(255,255,255,0.08); color:#e2e8f0; font-weight:600;">📊 Smart Analytics</div>
                     </div>
@@ -59,3 +59,19 @@ with col4:
         st.caption("Riwayat evaluasi tersimpan otomatis, export ke CSV.")
 
 st.markdown("<br>", unsafe_allow_html=True)
+
+# --- AI model and API status ---
+with st.container(border=True):
+    st.markdown("#### 🤖 AI Model yang Digunakan")
+    left, right = st.columns(2)
+    with left:
+        st.markdown("**🧠 Evaluasi Writing & Speaking**")
+        st.caption("GPT-OSS 20B via [Groq](https://console.groq.com)")
+    with right:
+        st.markdown("**🎙️ Speech-to-Text**")
+        st.caption("Whisper Large v3 via [Groq](https://console.groq.com)")
+
+if get_groq_api_key():
+    st.success("✅ Groq API Key terdeteksi. Aplikasi siap digunakan.")
+else:
+    st.warning("⚠️ Groq API Key belum dikonfigurasi. Buka menu Settings untuk memasukkan API Key.")
